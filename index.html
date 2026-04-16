@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delicious Bites Menu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0f0e0c; --card: #1a1814; --gold: #c9a84c; --gold2: #e8c97a;
+      --text: #f0ebe0; --muted: #9a9080; --border: rgba(201,168,76,0.2);
+    }
+    body { background: var(--bg); color: var(--text); font-family: 'Lato', sans-serif; font-weight: 300; min-height: 100vh; }
+
+```
+.hero { text-align: center; padding: 5rem 2rem 3rem; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.12) 0%, transparent 65%); pointer-events: none; }
+.hero-tag { display: inline-block; font-size: 0.7rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--border); padding: 0.4rem 1.2rem; margin-bottom: 1.5rem; animation: fadeDown 0.8s ease both; }
+.hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 400; line-height: 1.1; color: var(--text); animation: fadeDown 0.8s 0.1s ease both; }
+.hero h1 em { color: var(--gold); font-style: italic; }
+.hero-line { width: 60px; height: 1px; background: var(--gold); margin: 1.5rem auto; animation: fadeDown 0.8s 0.2s ease both; }
+.hero-sub { color: var(--muted); font-size: 0.95rem; letter-spacing: 0.1em; animation: fadeDown 0.8s 0.3s ease both; }
+
+@keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeUp   { from { opacity: 0; transform: translateY(24px);  } to { opacity: 1; transform: translateY(0); } }
+
+.nav { display: flex; justify-content: center; gap: 0.5rem; padding: 0 1rem 2.5rem; flex-wrap: wrap; }
+.nav-btn { background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 0.55rem 1.6rem; font-family: 'Lato', sans-serif; font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; transition: all 0.25s; }
+.nav-btn:hover, .nav-btn.active { background: var(--gold); border-color: var(--gold); color: #0f0e0c; font-weight: 400; }
+
+.section { display: none; padding: 0 1.5rem 5rem; max-width: 1200px; margin: 0 auto; }
+.section.active { display: block; animation: fadeUp 0.5s ease both; }
+.section-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 400; font-style: italic; color: var(--gold); text-align: center; margin-bottom: 2.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+
+.card { background: var(--card); border: 1px solid var(--border); overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; }
+.card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 0 1px var(--gold); }
+.card-img-wrap { overflow: hidden; }
+.card-img { width: 100%; height: 220px; object-fit: cover; display: block; filter: brightness(0.88) saturate(1.1); transition: filter 0.3s, transform 0.4s; }
+.card:hover .card-img { filter: brightness(1) saturate(1.2); transform: scale(1.04); }
+.card-body { padding: 1.4rem 1.5rem 1.6rem; }
+.card-name { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--text); margin-bottom: 0.5rem; }
+.card-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.65; }
+.card-tag { display: inline-block; margin-top: 1rem; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); border-bottom: 1px solid var(--gold); padding-bottom: 1px; }
+
+footer { text-align: center; padding: 2.5rem 1rem 3rem; border-top: 1px solid var(--border); }
+footer p { color: var(--muted); font-size: 0.85rem; margin-bottom: 1rem; letter-spacing: 0.05em; }
+footer a { display: inline-block; background: var(--gold); color: #0f0e0c; text-decoration: none; padding: 0.75rem 2.5rem; font-size: 0.78rem; letter-spacing: 0.25em; text-transform: uppercase; transition: background 0.2s, transform 0.2s; }
+footer a:hover { background: var(--gold2); transform: translateY(-2px); }
+```
+
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <div class="hero-tag">Gastronomie Française</div>
+    <h1>Menu de <em>délicieuses</em><br>bouchées</h1>
+    <div class="hero-line"></div>
+    <p class="hero-sub">Une expérience culinaire raffinée</p>
+  </div>
+
+  <nav class="nav">
+    <button class="nav-btn active" onclick="showSection('entrees', this)">Entrées</button>
+    <button class="nav-btn" onclick="showSection('plats', this)">Plats principaux</button>
+    <button class="nav-btn" onclick="showSection('desserts', this)">Desserts</button>
+  </nav>
+
+  <section class="section active" id="entrees">
+    <h2 class="section-title">Entrées</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1592417817098-8fd3d9eb14a5?w=600&q=80" alt="Salade Caprese"></div>
+        <div class="card-body">
+          <div class="card-name">Salade Caprese</div>
+          <p class="card-desc">Tomates fraîches, mozzarella et basilic arrosés d'un filet de glaçage balsamique.</p>
+          <span class="card-tag">Végétarien</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600&q=80" alt="Velouté de châtaignes"></div>
+        <div class="card-body">
+          <div class="card-name">Velouté de châtaignes</div>
+          <p class="card-desc">Soupe onctueuse de châtaignes rôties, agrémentée d'une crème de truffe et d'éclats de noisettes.</p>
+          <span class="card-tag">Spécialité maison</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?w=600&q=80" alt="Bruschetta au saumon fumé"></div>
+        <div class="card-body">
+          <div class="card-name">Bruschetta au saumon fumé</div>
+          <p class="card-desc">Tranches de pain grillé garnies de saumon fumé, de crème fraîche et de câpres.</p>
+          <span class="card-tag">Mer & Terre</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="plats">
+    <h2 class="section-title">Plats principaux</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=600&q=80" alt="Saumon grillé"></div>
+        <div class="card-body">
+          <div class="card-name">Saumon grillé</div>
+          <p class="card-desc">Filet de saumon assaisonné et grillé à la perfection, servi avec une sauce au beurre citronné.</p>
+          <span class="card-tag">Poisson</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="Magret de canard"></div>
+        <div class="card-body">
+          <div class="card-name">Magret de canard aux cerises</div>
+          <p class="card-desc">Magret de canard cuit rosé, accompagné d'une sauce aux cerises et d'une purée de patates douces.</p>
+          <span class="card-tag">Viande</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=600&q=80" alt="Risotto aux champignons"></div>
+        <div class="card-body">
+          <div class="card-name">Risotto aux champignons sauvages</div>
+          <p class="card-desc">Risotto crémeux aux champignons des bois, parmesan affiné et huile de truffe blanche.</p>
+          <span class="card-tag">Végétarien</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="desserts">
+    <h2 class="section-title">Desserts</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1511381939415-e44015466834?w=600&q=80" alt="Fondue au chocolat"></div>
+        <div class="card-body">
+          <div class="card-name">Fondue au chocolat</div>
+          <p class="card-desc">Assortiment de fruits et de guimauves servi avec une onctueuse fondue au chocolat.</p>
+          <span class="card-tag">À partager</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1470124182917-cc6e71b22ecc?w=600&q=80" alt="Crème brûlée"></div>
+        <div class="card-body">
+          <div class="card-name">Crème brûlée à la vanille</div>
+          <p class="card-desc">Crème onctueuse à la vanille de Madagascar, recouverte d'une fine croûte de sucre caramélisé.</p>
+          <span class="card-tag">Classique</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1568571780765-9276ac8b75a2?w=600&q=80" alt="Tarte Tatin"></div>
+        <div class="card-body">
+          <div class="card-name">Tarte Tatin aux pommes</div>
+          <p class="card-desc">Tarte renversée aux pommes caramélisées, servie tiède avec une boule de glace à la vanille.</p>
+          <span class="card-tag">Maison</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Réservations & informations</p>
+    <a href="contact.html">Contactez-nous pour réserver</a>
+  </footer>
+
+  <script>
+    function showSection(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
